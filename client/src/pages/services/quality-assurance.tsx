@@ -184,7 +184,7 @@ export default function QualityAssurance() {
               </Button>
             </Link>
             <Link href="/portfolio">
-              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 text-lg font-semibold">
+              <Button variant="outline" size="lg" className="border-white text-green-600 px-8 py-4 text-lg font-semibold">
                 View Test Cases
               </Button>
             </Link>
