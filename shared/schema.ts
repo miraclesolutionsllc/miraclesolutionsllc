@@ -1,55 +1,42 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const contactInquirySchema = z.object({
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  email: z.string().email(),
+  company: z.string().nullable().optional(),
+  service: z.string().min(1),
+  message: z.string().min(1),
 });
 
-export const contactInquiries = pgTable("contact_inquiries", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  firstName: text("first_name").notNull(),
-  lastName: text("last_name").notNull(),
-  email: text("email").notNull(),
-  company: text("company"),
-  service: text("service").notNull(),
-  message: text("message").notNull(),
-  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+export const serviceRequestSchema = z.object({
+  name: z.string().min(1),
+  email: z.string().email(),
+  company: z.string().nullable().optional(),
+  serviceType: z.string().min(1),
+  projectDescription: z.string().min(1),
+  budget: z.string().nullable().optional(),
+  timeline: z.string().nullable().optional(),
 });
 
-export const serviceRequests = pgTable("service_requests", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  company: text("company"),
-  serviceType: text("service_type").notNull(),
-  projectDescription: text("project_description").notNull(),
-  budget: text("budget"),
-  timeline: text("timeline"),
-  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+export const jobApplicationSchema = z.object({
+  jobId: z.string(),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  email: z.string().email(),
+  phone: z.string().min(1),
+  address: z.string().nullable().optional(),
+  city: z.string().nullable().optional(),
+  state: z.string().nullable().optional(),
+  zipCode: z.string().nullable().optional(),
+  country: z.string().nullable().optional(),
+  visaCategory: z.string().min(1),
+  resumeFileName: z.string().min(1),
+  resumeFileData: z.string().min(1),
+  coverLetter: z.string().nullable().optional(),
+  linkedinUrl: z.string().nullable().optional(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
-export const insertContactInquirySchema = createInsertSchema(contactInquiries).omit({
-  id: true,
-  createdAt: true,
-});
-
-export const insertServiceRequestSchema = createInsertSchema(serviceRequests).omit({
-  id: true,
-  createdAt: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
-export type ContactInquiry = typeof contactInquiries.$inferSelect;
-export type InsertContactInquiry = z.infer<typeof insertContactInquirySchema>;
-export type ServiceRequest = typeof serviceRequests.$inferSelect;
-export type InsertServiceRequest = z.infer<typeof insertServiceRequestSchema>;
+export type ContactInquiry = z.infer<typeof contactInquirySchema>;
+export type ServiceRequest = z.infer<typeof serviceRequestSchema>;
+export type JobApplication = z.infer<typeof jobApplicationSchema>;

@@ -95,7 +95,7 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-gray-300">
-              <li>contact@miraclesolutions.com</li>
+              <li>contact@miraclesolutionsllc.com</li>
               <li>+1 (917) 859-4203</li>
               <li>Hackensack, NJ</li>
             </ul>

@@ -11,6 +11,7 @@ export default function Navbar() {
     { href: "/", label: "Home" },
     { href: "/services/custom-software", label: "Services" },
     { href: "/portfolio", label: "Portfolio" },
+    { href: "/careers", label: "Careers" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];

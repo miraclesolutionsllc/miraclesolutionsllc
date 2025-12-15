@@ -37,7 +37,7 @@ export default function Hero() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-2 border-white text-white hover:bg-white hover:text-corporate-blue px-8 py-4 text-lg font-semibold transition-all"
+                  className="border-2 border-white text-corporate-blue px-8 py-4 text-lg font-semibold transition-all"
                 >
                   View Our Portfolio
                 </Button>
