@@ -8,14 +8,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { insertContactInquirySchema } from "@shared/schema";
-import type { InsertContactInquiry } from "@shared/schema";
+import { contactInquirySchema, type ContactInquiry } from "@shared/schema";
 
 export default function ContactForm() {
   const { toast } = useToast();
 
-  const form = useForm<InsertContactInquiry>({
-    resolver: zodResolver(insertContactInquirySchema),
+  const form = useForm<ContactInquiry>({
+    resolver: zodResolver(contactInquirySchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -27,7 +26,7 @@ export default function ContactForm() {
   });
 
   const contactMutation = useMutation({
-    mutationFn: async (data: InsertContactInquiry) => {
+    mutationFn: async (data: ContactInquiry) => {
       // Static deployment - replace with your Formspree endpoint
       // Sign up at formspree.io and replace 'your-form-id' with your actual form ID
       const response = await fetch("https://formspree.io/f/xovldbeb", {
@@ -57,7 +56,7 @@ export default function ContactForm() {
     },
   });
 
-  const onSubmit = (data: InsertContactInquiry) => {
+  const onSubmit = (data: ContactInquiry) => {
     contactMutation.mutate(data);
   };
 

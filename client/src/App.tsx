@@ -11,6 +11,7 @@ import QualityAssurance from "@/pages/services/quality-assurance";
 import About from "@/pages/about";
 import Portfolio from "@/pages/portfolio";
 import Contact from "@/pages/contact";
+import Careers from "@/pages/careers";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/services/quality-assurance" component={QualityAssurance} />
       <Route path="/about" component={About} />
       <Route path="/portfolio" component={Portfolio} />
+      <Route path="/careers" component={Careers} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>

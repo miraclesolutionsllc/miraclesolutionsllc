@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a professional business website for Miracle Solutions LLC, a software development company offering custom software development, cloud migration services, and quality assurance testing. The application is built as a full-stack solution with a React frontend and Express.js backend, featuring a modern design with shadcn/ui components and PostgreSQL database integration via Drizzle ORM.
+This is a professional business website for Miracle Solutions LLC, a software development company offering custom software development, cloud migration services, and quality assurance testing. The application is built as a full-stack solution with a React frontend and Express.js backend, featuring a modern design with shadcn/ui components. All form submissions are sent via email (no database required).
 
 ## User Preferences
 
@@ -22,15 +22,8 @@ Preferred communication style: Simple, everyday language.
 - **Framework**: Express.js with TypeScript
 - **Runtime**: Node.js with ES modules
 - **API Style**: RESTful API endpoints
-- **Database Integration**: Drizzle ORM with PostgreSQL
-- **Session Management**: Express sessions with PostgreSQL store
+- **Email**: Nodemailer with sendmail transport
 - **Development**: Hot reload with Vite integration
-
-### Database Architecture
-- **Database**: PostgreSQL (configured for Neon serverless)
-- **ORM**: Drizzle ORM for type-safe database operations
-- **Migrations**: Drizzle Kit for schema management
-- **Tables**: Users, contact inquiries, and service requests
 
 ## Key Components
 
@@ -39,6 +32,7 @@ Preferred communication style: Simple, everyday language.
 - Individual service pages (custom software, cloud migration, quality assurance)
 - About page with company information and values
 - Portfolio page showcasing projects
+- Careers page with job search, filtering, and application submission
 - Contact page with form submission
 - 404 not found page
 
@@ -50,29 +44,36 @@ Preferred communication style: Simple, everyday language.
 - Toast notifications for user feedback
 
 ### Business Logic
-- Contact form submission with email validation
-- Service request form for lead generation
-- Admin endpoints for viewing submissions
+- Contact form submission via email
+- Service request form via email
+- Job search with client-side filtering
+- Job application with resume upload (sent via email)
 - SEO optimization with dynamic meta tags
 
 ## Data Flow
 
 1. **Client Requests**: Frontend makes API calls using TanStack Query
 2. **API Processing**: Express.js routes handle business logic and validation
-3. **Database Operations**: Drizzle ORM executes type-safe database queries
+3. **Email Delivery**: Nodemailer sends form submissions via sendmail
 4. **Response Handling**: Structured JSON responses with error handling
 5. **State Updates**: TanStack Query manages cache invalidation and updates
 
-### Storage Layer
-- **Production**: PostgreSQL with Drizzle ORM
-- **Development**: In-memory storage fallback for testing
-- **Interface**: Abstract storage interface for flexibility
+### Email Configuration
+- **Transport**: Sendmail (works like PHP mail() - no SMTP config needed)
+- **Contact Forms**: Sent to info@miraclesolutionsllc.com
+- **Service Requests**: Sent to info@miraclesolutionsllc.com
+- **Job Applications**: Sent to jobs@miraclesolutionsllc.com (with resume attachment)
+- **IP Tracking**: All emails include submitter's IP address
+
+### Static Job Data
+- Job listings stored in `client/src/data/jobs/` as TypeScript files
+- Server-side job data in `server/jobs-data.ts` for API validation
+- Client-side search and filtering functionality
 
 ## External Dependencies
 
 ### Core Technologies
-- **@neondatabase/serverless**: PostgreSQL connection for serverless environments
-- **drizzle-orm**: Type-safe database operations
+- **nodemailer**: Email sending via sendmail transport
 - **@tanstack/react-query**: Server state management
 - **react-hook-form**: Form handling and validation
 - **zod**: Schema validation
@@ -86,29 +87,42 @@ Preferred communication style: Simple, everyday language.
 ### Development Tools
 - **vite**: Build tool and development server
 - **typescript**: Static type checking
-- **eslint**: Code linting
-- **prettier**: Code formatting
+
+## Replit Environment Setup
+
+### Development Configuration
+- **Port**: Application runs on port 5000 (both frontend and backend)
+- **Host**: Configured to bind to 0.0.0.0 for Replit proxy compatibility
+- **Vite Settings**: `allowedHosts: true` to support Replit's iframe proxy
+- **Workflow**: "Start application" runs `npm run dev` on port 5000
+
+### Recent Changes (December 12, 2025)
+- Removed database entirely - all form submissions now sent via email only
+- Simplified careers section to use static job data
+- Added 2 job postings: C++ Developer/Software Developer and Mobile Developer
+- Job data stored in client/src/data/jobs/ directory as TypeScript files
+- Client-side search functionality for job listings
+- All emails include submitter IP address
+- Uses sendmail transport (works like PHP mail() - no SMTP config needed)
+- Email only works on production server (Namecheap), not on Replit
 
 ## Deployment Strategy
 
 ### Build Process
 1. **Frontend Build**: Vite compiles React application to static assets
 2. **Backend Build**: esbuild bundles Express.js server for production
-3. **Database Setup**: Drizzle migrations ensure schema consistency
 
 ### Environment Configuration
-- **Development**: Local development with Vite dev server and hot reload
+- **Development**: Replit environment with Vite dev server and hot reload
 - **Production**: Compiled static frontend served by Express.js backend
-- **Database**: Environment-based connection strings (DATABASE_URL)
 
-### Hosting Requirements
-- Node.js runtime environment
-- PostgreSQL database access
-- Static file serving capability
-- Environment variable support for configuration
+### Replit Deployment Settings
+- **Deployment Target**: Autoscale (for stateless web applications)
+- **Build Command**: `npm run build`
+- **Run Command**: `node dist/index.js`
+- **Port**: 5000 (automatically exposed by Replit)
 
 ### Scalability Considerations
 - Stateless backend design for horizontal scaling
-- Database connection pooling via Neon serverless
 - CDN-ready static asset compilation
-- Session store in PostgreSQL for multi-instance deployments
+- No database dependencies - fully stateless
